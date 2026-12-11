@@ -1,0 +1,25 @@
+3D-Ludo/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── ...
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── sockets/
+│   │   └── server.js
+│   │
+│   ├── .env
+│   ├── package.json
+│   └── ...
+│
+└── README.md
+
+
+
