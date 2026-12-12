@@ -1,0 +1,138 @@
+.real-board.polished-board {
+  width: min(100%, 760px);
+  padding: clamp(8px, 2vw, 22px);
+  border: 1px solid #9b4c1d;
+  border-radius: clamp(14px, 3vw, 32px);
+  background:
+    repeating-linear-gradient(4deg, #a7572519 0 1px, transparent 1px 6px, #ffdf9c30 6px 8px),
+    linear-gradient(145deg, #ffe1a1 0%, #e9a64e 40%, #ac5624 100%);
+  box-shadow: inset 0 2px 0 #fff7cb, inset 0 -3px 5px #77300975,
+    0 8px 0 #8b421d, 0 12px 0 #602b16, 0 20px 24px #51270960;
+  container-type: inline-size;
+}
+
+.polished-board .board-grid {
+  position: relative;
+  isolation: isolate;
+  grid-template: repeat(15, minmax(0, 1fr)) / repeat(15, minmax(0, 1fr));
+  border: 1px solid #9d5b32;
+  border-radius: clamp(6px, 1.6vw, 16px);
+  background: #fff9ec;
+  box-shadow: 0 0 0 2px #ffdfa6;
+}
+
+.polished-board :is(.red, .red-path, .red-piece) { --light: #ff8272; --color: #ec3932; --dark: #a6222b; }
+.polished-board :is(.green, .green-path, .green-piece) { --light: #a3ed64; --color: #5cba32; --dark: #2d7728; }
+.polished-board :is(.blue, .blue-path, .blue-piece) { --light: #6edbff; --color: #249ce0; --dark: #185caa; }
+.polished-board :is(.yellow, .yellow-path, .yellow-piece) { --light: #fff28a; --color: #ffc33e; --dark: #ae6718; }
+
+.polished-board .board-grid > :is(.board-home-panel, .board-finish) {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  pointer-events: none;
+}
+
+.polished-board .board-home-panel {
+  background: radial-gradient(ellipse at 30% 0%, var(--light), var(--color) 68%, var(--dark));
+  box-shadow: inset 0 0 0 1px var(--dark), inset 0 0 0 3px #ffffff45;
+}
+
+.board-home-panel.red { grid-area: 1 / 1 / 7 / 7; }
+.board-home-panel.green { grid-area: 1 / 10 / 7 / 16; }
+.board-home-panel.blue { grid-area: 10 / 1 / 16 / 7; }
+.board-home-panel.yellow { grid-area: 10 / 10 / 16 / 16; }
+
+.board-home-panel::before {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border: 1px solid #fff9dc90;
+  border-radius: 13%;
+  background: linear-gradient(150deg, #ffffff4a, #ffffff10 55%, #54231c20);
+  box-shadow: inset 0 2px 6px #3f1c2238, 0 1px 1px #ffffff70;
+}
+
+.polished-board .board-finish {
+  grid-area: 7 / 7 / 10 / 10;
+  background:
+    linear-gradient(145deg, #ffffff30, transparent 52%, #5a2b351f),
+    conic-gradient(from -45deg, #68c545 0 25%, #ffc63e 25% 50%, #249de2 50% 75%, #ef493e 75%);
+  box-shadow: inset 0 0 0 1px #713c2780;
+}
+
+.polished-board .board-grid > [data-cell] { z-index: 1; }
+.polished-board .board-grid > :is(.home-cell, .center-cell) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.polished-board .board-grid > :is(.track-cell, .path-cell) {
+  border: 0;
+  border-right: 1px solid #965b3645;
+  border-bottom: 1px solid #965b3645;
+  background: linear-gradient(#fff, #fff8ec);
+}
+
+.polished-board .board-grid > .path-cell {
+  background: linear-gradient(var(--light), var(--color));
+  box-shadow: inset 0 1px #ffffff65;
+}
+
+.polished-board .board-yard-well {
+  position: absolute;
+  inset: 5%;
+  border: 1px solid #ffffff9c;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 75%, #ffffff50, #4f152d2b);
+  box-shadow: inset 0 2px 3px #51192c55, 0 1px #fff7e962;
+}
+
+.polished-board .board-safe-star {
+  color: #965b2c;
+  font-size: 4cqi;
+  line-height: 1;
+  text-shadow: 0 1px #fff8dd;
+}
+
+.polished-board .path-cell .board-safe-star {
+  color: #fff8db;
+  text-shadow: 0 1px 2px var(--dark);
+}
+
+.polished-board .cell-tokens {
+  inset: 5%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+}
+
+.polished-board .cell-tokens .cell-token {
+  flex: 0 0 calc(100% / var(--token-columns));
+  height: calc(100% / var(--token-columns));
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 35% 18%, #ffffffc4, transparent 48%),
+    linear-gradient(var(--light), var(--color) 65%, var(--dark));
+  box-shadow: inset 0 0 0 1px #fff9, 0 1px 2px #46291d90;
+}
+
+.polished-board .cell-token img { width: 87%; height: 87%; }
+
+.polished-board .cell-token:enabled {
+  box-shadow: inset 0 0 0 2px #fff9ad, 0 0 5px 1px #ffd541;
+}
+
+.polished-board .cell-token:enabled:hover,
+.polished-board .cell-token:focus-visible {
+  filter: brightness(1.18);
+  outline: 2px solid #59361f;
+  outline-offset: -2px;
+}
