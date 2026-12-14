@@ -1,0 +1,12 @@
+{
+  "appId": "com.ludoboard.game",
+  "appName": "Ludo",
+  "webDir": "dist-android",
+  "server": {
+    "hostname": "ludo.invalid",
+    "androidScheme": "https"
+  },
+  "android": {
+    "minWebViewVersion": 120
+  }
+}

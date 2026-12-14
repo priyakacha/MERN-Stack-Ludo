@@ -18,6 +18,17 @@ function createGameStore(directory) {
         throw error;
       }
     },
+    delete(id) {
+      const file = filename(id);
+      if (!file) return false;
+      try {
+        fs.unlinkSync(file);
+        return true;
+      } catch (error) {
+        if (error.code === 'ENOENT') return false;
+        throw error;
+      }
+    },
     set(id, game) {
       const file = filename(id);
       if (!file) throw new Error('Invalid game ID');

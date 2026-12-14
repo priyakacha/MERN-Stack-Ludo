@@ -4,22 +4,10 @@ const cors = require('cors');
 const express = require('express');
 const path = require('node:path');
 const { createGameStore } = require('./game/gameStore');
-const { BOARD, createGame, getValidMoves, movePiece, rollDice } = require('./game/ludoGame');
+const { createGame, getValidMoves } = require('./game/ludoGame');
+const { BotActionConflict, gameSnapshot, moveCommand, rollCommand } = require('../../shared/ludoSession.mjs');
 
 const port = Number(process.env.PORT) || 5000;
-
-function gameSnapshot(game) {
-  return {
-    ...game,
-    validMoves: getValidMoves(game, game.currentPlayer),
-    players: game.players.map((player) => ({
-      ...player,
-      pieceCoordinates: player.pieces.map((piece, index) => piece === 'yard'
-        ? BOARD.yards[BOARD.colorIndex(player.color)][index]
-        : BOARD.coordinateFor(player.color, piece)),
-    })),
-  };
-}
 
 function createApp(games = new Map()) {
   const app = express();
@@ -37,8 +25,8 @@ function createApp(games = new Map()) {
 
   app.post('/api/games', (req, res) => {
     try {
-      const { players, colors, characters, endOnFirstWin } = req.body;
-      const game = createGame({ players: Number(players) || 2, colors, characters, endOnFirstWin });
+      const { players, colors, characters, endOnFirstWin, playerTypes } = req.body;
+      const game = createGame({ players: Number(players) || 2, colors, characters, endOnFirstWin, playerTypes });
       games.set(game.id, game);
       res.status(201).json(gameSnapshot(game));
     } catch (error) {
@@ -52,17 +40,25 @@ function createApp(games = new Map()) {
     res.json(gameSnapshot(game));
   });
 
+  app.delete('/api/games/:id', (req, res) => {
+    try {
+      games.delete(req.params.id);
+      res.sendStatus(204);
+    } catch {
+      res.status(500).json({ error: 'Could not discard the saved game.' });
+    }
+  });
+
   app.post('/api/games/:id/roll', (req, res) => {
     const game = games.get(req.params.id);
     if (!game) return res.status(404).json({ error: 'Game not found' });
 
     try {
-      const result = rollDice(game);
-      game.displayedRoll = result.value;
+      const result = rollCommand(game, req.body);
       games.set(game.id, game);
       res.json({ ...result, game: gameSnapshot(game) });
     } catch (error) {
-      res.status(400).json({ error: error.message });
+      res.status(error instanceof BotActionConflict ? 409 : 400).json({ error: error.message });
     }
   });
 
@@ -71,12 +67,11 @@ function createApp(games = new Map()) {
     if (!game) return res.status(404).json({ error: 'Game not found' });
 
     try {
-      movePiece(game, Number(req.body.playerId), Number(req.body.pieceIndex));
-      game.displayedRoll = null;
+      const result = moveCommand(game, req.body);
       games.set(game.id, game);
-      res.json(gameSnapshot(game));
+      res.json({ ...gameSnapshot(game), ...result });
     } catch (error) {
-      res.status(400).json({ error: error.message });
+      res.status(error instanceof BotActionConflict ? 409 : 400).json({ error: error.message });
     }
   });
 

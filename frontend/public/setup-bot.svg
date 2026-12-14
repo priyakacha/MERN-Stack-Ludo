@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="frame" cx=".34" cy=".18" r=".87"><stop stop-color="#fff4ff"/><stop offset="1" stop-color="#a38ae4"/></radialGradient>
+    <linearGradient id="metal" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#dee5ff"/><stop offset="1" stop-color="#8799d5"/></linearGradient>
+    <linearGradient id="visor" x2="0" y2="1"><stop stop-color="#324476"/><stop offset="1" stop-color="#121b3c"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#ebffff"/><stop offset="1" stop-color="#40deff"/></radialGradient>
+    <clipPath id="clip"><circle cx="60" cy="58" r="50"/></clipPath>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="#6956af"/>
+  <circle cx="60" cy="57" r="52" fill="url(#frame)" stroke="#fff5ff" stroke-width="3"/>
+  <g clip-path="url(#clip)">
+    <path d="M32 111c5-14 12-20 28-20s23 6 28 20" fill="url(#metal)" stroke="#5e6f9f" stroke-width="2"/>
+    <path d="M60 36V22" stroke="#566ba2" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="60" cy="19" r="6" fill="url(#light)" stroke="#5368a8" stroke-width="2"/>
+    <rect x="20" y="53" width="13" height="26" rx="6" fill="#9faee6" stroke="#546693" stroke-width="2.5"/>
+    <rect x="87" y="53" width="13" height="26" rx="6" fill="#9faee6" stroke="#546693" stroke-width="2.5"/>
+    <rect x="27" y="33" width="66" height="63" rx="24" fill="url(#metal)" stroke="#536693" stroke-width="2.5"/>
+    <path d="M44 40q16-7 32 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="33" y="49" width="54" height="38" rx="15" fill="url(#visor)" stroke="#7187b9" stroke-width="2"/>
+    <path d="M40 57q11-6 28-4" fill="none" stroke="#9ed1fa" stroke-width="2" opacity=".38" stroke-linecap="round"/>
+    <ellipse cx="46" cy="66" rx="5" ry="6" fill="url(#light)"/><ellipse cx="74" cy="66" rx="5" ry="6" fill="url(#light)"/>
+    <path d="M54 74q6 7 12 0" fill="none" stroke="#66e7ff" stroke-width="2.8" stroke-linecap="round"/>
+    <rect x="53" y="100" width="14" height="5" rx="2.5" fill="#6ad8ff"/>
+  </g>
+</svg>

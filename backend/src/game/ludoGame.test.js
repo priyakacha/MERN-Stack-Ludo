@@ -36,6 +36,20 @@ test('yards and finish contain only valid board coordinates', () => {
   assert.ok(BOARD.isCoordinate(BOARD.finish));
 });
 
+test('each four-token yard is symmetric about the center of its home quadrant', () => {
+  const quadrantOrigins = { red: [0, 0], green: [0, 9], yellow: [9, 9], blue: [9, 0] };
+  for (const [index, color] of BOARD.colorOrder.entries()) {
+    const [row, col] = quadrantOrigins[color];
+    const yard = BOARD.yards[index];
+    assert.deepEqual(yard, [[row + 1, col + 1], [row + 1, col + 4],
+      [row + 4, col + 1], [row + 4, col + 4]], color);
+    for (const axis of [0, 1]) {
+      const localCenter = yard.reduce((sum, cell) => sum + cell[axis] + 0.5 - quadrantOrigins[color][axis], 0) / 4;
+      assert.equal(localCenter, 3, color);
+    }
+  }
+});
+
 test('route transitions from outer track into the green home lane', () => {
   assert.deepEqual(BOARD.coordinateFor('green', 51), BOARD.track[(13 + 51) % 52]);
   assert.deepEqual(BOARD.coordinateFor('green', 52), BOARD.homeLanes[1][0]);
